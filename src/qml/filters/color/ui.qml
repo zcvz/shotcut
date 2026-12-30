@@ -144,8 +144,21 @@ Item {
         return (s / 100 + 1) / 2;
     }
 
+    function applyLook(values) {
+        var names = defaultParameters;
+        filter.startUndoParameterCommand(qsTr('Preset'));
+        for (var i = 0; i < names.length; i++) {
+            filter.resetProperty(names[i]);
+            filter.set(names[i], values[i]);
+        }
+        filter.endUndoCommand();
+        loadValues();
+        blockUpdate = true;
+        unblockUpdateTimer.restart();
+    }
+
     width: 620
-    height: 350
+    height: 390
     Component.onCompleted: {
         if (filter.isNew) {
             // Set default parameter values
@@ -204,6 +217,36 @@ Item {
             }
             onPresetSelected: {
                 loadValues();
+            }
+        }
+
+        Label {
+            text: 'Look'
+            Layout.alignment: Qt.AlignRight
+        }
+
+        RowLayout {
+            Layout.columnSpan: 8
+
+            Button {
+                text: 'Sinematik'
+                onClicked: applyLook([0.02, 0.02, 0.03, 0.95, 0.95, 0.96, 1.05, 1.03, 1.0])
+            }
+            Button {
+                text: 'Teal && Orange'
+                onClicked: applyLook([-0.04, 0.01, 0.05, 1.0, 1.0, 0.99, 1.1, 1.01, 0.91])
+            }
+            Button {
+                text: 'Sıcak'
+                onClicked: applyLook([0.0, 0.0, 0.0, 1.04, 1.01, 0.96, 1.07, 1.02, 0.93])
+            }
+            Button {
+                text: 'Soğuk'
+                onClicked: applyLook([0.0, 0.0, 0.0, 0.96, 1.0, 1.04, 0.93, 1.0, 1.07])
+            }
+            Button {
+                text: 'Sıfırla'
+                onClicked: applyLook([0, 0, 0, 1, 1, 1, 1, 1, 1])
             }
         }
 

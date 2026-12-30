@@ -4553,6 +4553,36 @@ void MainWindow::changeTheme(const QString &theme)
     }
 #endif
 
+    // Kurgu: sade koyu tasarim
+    if (theme != QStringLiteral("light")) {
+        QApplication::setStyle(kStyleFusion);
+        QPalette p;
+        const QColor win(30, 30, 30), base(22, 22, 22), text(222, 222, 222), accent(74, 111, 220);
+        p.setColor(QPalette::Window, win);
+        p.setColor(QPalette::WindowText, text);
+        p.setColor(QPalette::Base, base);
+        p.setColor(QPalette::AlternateBase, win);
+        p.setColor(QPalette::Text, text);
+        p.setColor(QPalette::Button, QColor(46, 46, 46));
+        p.setColor(QPalette::ButtonText, text);
+        p.setColor(QPalette::Highlight, accent);
+        p.setColor(QPalette::HighlightedText, Qt::white);
+        p.setColor(QPalette::ToolTipBase, QColor(46, 46, 46));
+        p.setColor(QPalette::ToolTipText, text);
+        p.setColor(QPalette::PlaceholderText, QColor(130, 130, 130));
+        p.setColor(QPalette::Link, accent.lighter());
+        p.setColor(QPalette::Disabled, QPalette::Text, Qt::darkGray);
+        p.setColor(QPalette::Disabled, QPalette::ButtonText, Qt::darkGray);
+        QApplication::setPalette(p);
+        qApp->setStyleSheet(QStringLiteral(
+            "QToolBar { border: none; spacing: 4px; padding: 3px; }"
+            "QDockWidget::title { padding: 5px 8px; background: #1e1e1e; }"
+            "QTabBar::tab { background: transparent; color: #8c8c8c; padding: 5px 12px; border: none; }"
+            "QTabBar::tab:selected { color: #ffffff; border-bottom: 2px solid #4a6fdc; }"));
+        QIcon::setThemeName(kThemeDark);
+        ::qputenv("QT_QUICK_CONTROLS_CONF", ":/resources/qtquickcontrols2-dark.conf");
+    }
+
     //    auto pal = QGuiApplication::palette();
     //    LOG_INFO() << "altBase" << pal.alternateBase().color().name();
     //    LOG_INFO() << "base" << pal.base().color().name();

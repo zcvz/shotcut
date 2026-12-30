@@ -677,6 +677,12 @@ int main(int argc, char **argv)
 
         a.setProperty("system-style", a.style()->objectName());
         MainWindow::changeTheme(Settings.theme());
+        // Kurgu: Inter yazi tipi (SIL OFL)
+        for (const auto &file : {":/fonts/Inter-Regular.ttf", ":/fonts/Inter-SemiBold.ttf"})
+            QFontDatabase::addApplicationFont(QString::fromLatin1(file));
+        QFont inter = a.font();
+        inter.setFamily(QStringLiteral("Inter"));
+        a.setFont(inter);
         QQuickStyle::setStyle("Fusion");
 
         VulkanPreview::publishAdapter();

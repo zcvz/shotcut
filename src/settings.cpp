@@ -315,7 +315,7 @@ void ShotcutSettings::setShowToolBar(bool b)
 
 bool ShotcutSettings::textUnderIcons() const
 {
-    return settings.value("textUnderIcons", true).toBool();
+    return settings.value("textUnderIcons", false).toBool();
 }
 
 void ShotcutSettings::setTextUnderIcons(bool b)
